@@ -2,6 +2,14 @@
 # ==========================================
 # 1. SECURITY & FIREWALL CONFIGURATION
 # ==========================================
+- name: Check that required secrets were provided
+  ansible.builtin.assert:
+    that:
+      - mongodb_password | length > 0
+      - mongodb_adminpassword | length > 0
+    fail_msg: "Set the MONGODB_PASSWORD and MONGODB_ADMINPASSWORD environment variables"
+  no_log: true
+
 - name: Ensure UFW (Firewall) is installed
   ansible.builtin.apt:
     name: ufw

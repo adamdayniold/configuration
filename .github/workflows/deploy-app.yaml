@@ -52,3 +52,5 @@ jobs:
         run: ansible-playbook -i inventory/hosts.ini site.yaml
         env:
           DIGITALOCEAN_TOKEN: ${{ secrets.DIGITALOCEAN_TOKEN }}
+          MONGODB_PASSWORD: ${{ secrets.MONGODB_PASSWORD }}
+          MONGODB_ADMINPASSWORD: ${{ secrets.MONGODB_ADMINPASSWORD }}

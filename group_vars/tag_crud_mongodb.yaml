@@ -2,10 +2,10 @@
 project_dir: "/opt/crud-mongodb"
 image_tag: "stage"
 
-# Note: In production, you would encrypt these DB credentials using Ansible Vault
+# Secrets come from environment variables on the machine running Ansible
 mongodb_username: "admin"
-mongodb_password: "CHANGE_ME"
+mongodb_password: "{{ lookup('env', 'MONGODB_PASSWORD') }}"
 mongodb_db: "user-account"
 dockerhub_username: "adamdayniold"
 mongodb_adminusername: "admin"
-mongodb_adminpassword: "CHANGE_ME"
+mongodb_adminpassword: "{{ lookup('env', 'MONGODB_ADMINPASSWORD') }}"
