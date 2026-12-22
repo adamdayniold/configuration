@@ -25,18 +25,13 @@ jobs:
           echo "Raw API Response Summary:"
           echo "$RESPONSE" | jq -r '.droplets[]? | "Droplet: \(.name) | Tags: \(.tags | join(", "))"'
 
-          # Try to grab the IP using your tag, or fallback to the first available droplet if tag is missing
-          IP=$(echo "$RESPONSE" | jq -r '.droplets[] | select(.tags[]? == "crud_mongodb") | .networks.v4[] | select(.type=="public") | .ip_address' | head -n 1)
-
-          if [ -z "$IP" ] || [ "$IP" = "null" ]; then
-            echo "Warning: No droplet found with tag 'crud_mongodb'. Falling back to the first available droplet..."
-            IP=$(echo "$RESPONSE" | jq -r '.droplets[0].networks.v4[] | select(.type=="public") | .ip_address' | head -n 1)
-          fi
+          # Find the droplet by the tag Terraform gives it
+          IP=$(echo "$RESPONSE" | jq -r '.droplets[] | select(.tags[]? == "crud-mongodb") | .networks.v4[] | select(.type=="public") | .ip_address' | head -n 1)
 
           echo "Using Droplet IP: '$IP'"
 
           if [ -z "$IP" ] || [ "$IP" = "null" ]; then
-            echo "Error: No public IP could be found at all in this DigitalOcean account!"
+            echo "Error: No droplet with tag 'crud-mongodb' and a public IP was found in this DigitalOcean account!"
             exit 1
           fi
 
