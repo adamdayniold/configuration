@@ -1,0 +1,4 @@
+# The files/ folder holds Docker Compose files, not Ansible YAML.
+# docker-compose.prod.yaml uses the Compose-only "!reset" tag, which the linter can't parse.
+exclude_paths:
+  - roles/server_setup/files/
