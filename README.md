@@ -102,3 +102,5 @@ The server and its firewall are created with Terraform in
   back to the first droplet in the account.
 - The deploy workflow is manual only, so nothing changes a server by accident.
 - The example inventory uses `203.0.113.10`, an address reserved for documentation.
+
+Licensed under the MIT License. See [LICENSE](LICENSE).
