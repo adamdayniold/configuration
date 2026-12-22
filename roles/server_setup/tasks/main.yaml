@@ -14,7 +14,7 @@
   ansible.builtin.apt:
     name: ufw
     state: present
-    update_cache: yes
+    update_cache: true
 
 - name: Allow SSH traffic through firewall
   community.general.ufw:
@@ -55,7 +55,7 @@
   ansible.builtin.systemd:
     name: docker
     state: started
-    enabled: yes
+    enabled: true
 
 # ==========================================
 # 3. APPLICATION CONFIGURATION & DEPLOYMENT
