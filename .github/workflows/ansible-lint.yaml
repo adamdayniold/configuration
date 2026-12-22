@@ -1,0 +1,29 @@
+name: Ansible Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ansible, ansible-lint and collections
+        run: |
+          pip install ansible-core ansible-lint
+          ansible-galaxy collection install community.general community.docker
+
+      - name: Syntax check
+        run: ansible-playbook -i inventory/hosts.example.ini --syntax-check site.yaml
+
+      - name: Lint
+        run: ansible-lint
