@@ -3,7 +3,7 @@ services:
   crud-mongodb:
     build:
       context: .
-      target: dev # 🦖 FIXED: Indented exactly under context
+      target: dev
     ports:
       - "3000:3000"
     volumes:
