@@ -58,11 +58,14 @@ ansible-lint
 
 ## GitHub Actions
 
-`deploy-app.yaml` is **manual only** (`workflow_dispatch`). It looks up the
-droplet tagged `crud-mongodb` through the DigitalOcean API, writes a temporary
+The deploy workflow, `deploy-app.yaml`, is **manual only** (`workflow_dispatch`).
+It looks up the droplet tagged `crud-mongodb` through the DigitalOcean API, writes a temporary
 inventory, and runs the playbook. It needs these repository secrets:
 `DIGITALOCEAN_TOKEN`, `DROPLET_SSH_PRIVATE_KEY`, `MONGODB_PASSWORD`,
 `MONGODB_ADMINPASSWORD`.
+
+A second workflow, `ansible-lint.yaml`, runs `ansible-playbook --syntax-check` and `ansible-lint`
+on every push and pull request. It needs no secrets and never touches a server.
 
 ## Related repo
 
